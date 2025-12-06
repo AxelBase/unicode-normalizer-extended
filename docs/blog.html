@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>AxelBase – Unicode Normalizer</title>
+		<link rel="icon" href="./AxelLab-Logo.ico" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="Free online Unicode normalizer – instantly convert text to NFC, NFD, NFKC, NFKD. 100% client-side."
+		/>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+			crossorigin="anonymous"
+		/>
+
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+		/>
+
+		
+		<link href="./_app/immutable/assets/0.CmiwnuPh.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/4.Bmz1h5u5.css" rel="stylesheet">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.BhLfjVQ_.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/2q-G5i73.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/mvRpOuB8.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CtQRoJRU.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/By3Iak9Q.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.Bzt5_3mX.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DErD5XJs.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Bn0VxXek.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/D2TxKwin.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/0.BuRZPvTf.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BPgtTGTy.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BBzRbsXG.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Beis2BOV.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/_kJsvXfv.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/qrGSmrrn.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/4.RIsD2g9c.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Hw7ZtCtE.js"><!--u4k2t--><meta name="description" content="Technical deep dives, best practices, and real-world use cases for Unicode NFC/NFD/NFKC/NFKD normalization."/><!----><title>Blog | Unicode Normalizer Insights</title>
+	</head>
+
+	<body data-bs-theme="light">
+		<div style="display:contents"><!--[--><!--[--><!----><header class="fixed-top p-3 w-100" style="pointer-events: none; z-index: 1040;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center shadow-sm" style="pointer-events: auto; max-width: 1200px;"><div class="d-flex align-items-center gap-3"><a href="./" class="d-flex align-items-center gap-2 logo-group text-decoration-none svelte-12qhfyh"><div class="logo-wrapper"><img src="./AxelLab-Logo.ico" alt="Logo" class="navbar-brand-logo svelte-12qhfyh"/></div> <span class="fw-bold fs-5 tracking-tight" style="color: var(--color-accent);">AxelBase</span></a></div> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0"><li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="./">Home</a></li> <li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="./#about">About</a></li> <li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="./#how-to">How to use</a></li> <li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="./#faq">FAQ</a></li> <li class="nav-item ms-1"><a class="nav-link-custom svelte-12qhfyh" href="./blog">Blog</a></li></ul> <div class="d-flex align-items-center gap-2"><div class="position-relative"><button class="btn btn-coffee d-flex align-items-center gap-2 svelte-12qhfyh" aria-label="Buy me a coffee"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="coffee-icon svelte-12qhfyh"><path d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z"></path></svg> <span class="d-none d-sm-inline">Donate</span></button> <!--[!--><!--]--></div> <button class="btn btn-theme-toggle d-flex align-items-center justify-content-center svelte-12qhfyh" aria-label="Toggle Dark Mode"><i class="bi fs-5 bi-sun-fill" style="transition: transform 0.5s ease; transform: rotate(0deg);"></i></button></div></nav></header> <main><!--[--><!----><div class="container blog-index py-5 svelte-u4k2t" style="padding-top: 50px !important;"><header class="blog-header text-center mb-5 svelte-u4k2t" style="padding: 50px"><h1 class="display-4 fw-bold mb-2 svelte-u4k2t" style="color: var(--color-accent);">Unicode Normalizer Blog</h1> <p class="subtitle lead text-muted svelte-u4k2t">In-depth articles about Unicode normalization, canonical equivalence, compatibility forms, and practical solutions to common text encoding problems.</p></header> <div class="posts-grid svelte-u4k2t"><!--[--><a href="./blog/posts/post1" class="post-card glass-card h-100 text-decoration-none d-block p-4 svelte-u4k2t"><div class="card-body d-flex flex-column p-0"><h2 class="post-title h5 fw-bold svelte-u4k2t" style="color: var(--color-accent);">Understanding Unicode Normalization Forms: NFC vs NFD vs NFKC vs NFKD</h2> <p class="post-description text-muted flex-grow-1 small svelte-u4k2t">Deep dive into the four canonical Unicode normalization forms, their rules, and when each should be used in text processing.</p> <span class="read-more fw-medium mt-auto svelte-u4k2t" style="color: var(--color-accent-hover);">Read Article →</span></div></a><a href="./blog/posts/post2" class="post-card glass-card h-100 text-decoration-none d-block p-4 svelte-u4k2t"><div class="card-body d-flex flex-column p-0"><h2 class="post-title h5 fw-bold svelte-u4k2t" style="color: var(--color-accent);">Why “café” ≠ “café” — Canonical Equivalence Explained</h2> <p class="post-description text-muted flex-grow-1 small svelte-u4k2t">How visually identical strings can have different byte representations in Unicode and why normalization solves real-world bugs.</p> <span class="read-more fw-medium mt-auto svelte-u4k2t" style="color: var(--color-accent-hover);">Read Article →</span></div></a><a href="./blog/posts/post3" class="post-card glass-card h-100 text-decoration-none d-block p-4 svelte-u4k2t"><div class="card-body d-flex flex-column p-0"><h2 class="post-title h5 fw-bold svelte-u4k2t" style="color: var(--color-accent);">Hangul Decomposition: From Syllables to Jamo and Back</h2> <p class="post-description text-muted flex-grow-1 small svelte-u4k2t">Explore how Korean text is decomposed in NFD and recomposed in NFC — with live examples and code point breakdowns.</p> <span class="read-more fw-medium mt-auto svelte-u4k2t" style="color: var(--color-accent-hover);">Read Article →</span></div></a><a href="./blog/posts/post4" class="post-card glass-card h-100 text-decoration-none d-block p-4 svelte-u4k2t"><div class="card-body d-flex flex-column p-0"><h2 class="post-title h5 fw-bold svelte-u4k2t" style="color: var(--color-accent);">Compatibility Normalization (NFKC/NFKD): Ligatures, Roman Numerals, and More</h2> <p class="post-description text-muted flex-grow-1 small svelte-u4k2t">When and why you should use NFKC/NFKD to convert ﬁ, Ⅻ, Ω, ㎏ into plain ASCII-compatible characters.</p> <span class="read-more fw-medium mt-auto svelte-u4k2t" style="color: var(--color-accent-hover);">Read Article →</span></div></a><a href="./blog/posts/post5" class="post-card glass-card h-100 text-decoration-none d-block p-4 svelte-u4k2t"><div class="card-body d-flex flex-column p-0"><h2 class="post-title h5 fw-bold svelte-u4k2t" style="color: var(--color-accent);">Fixing Database Collation Mismatches with Unicode Normalization</h2> <p class="post-description text-muted flex-grow-1 small svelte-u4k2t">How improper normalization causes duplicate entries, broken searches, and silent data corruption — and how to prevent it.</p> <span class="read-more fw-medium mt-auto svelte-u4k2t" style="color: var(--color-accent-hover);">Read Article →</span></div></a><a href="./blog/posts/post6" class="post-card glass-card h-100 text-decoration-none d-block p-4 svelte-u4k2t"><div class="card-body d-flex flex-column p-0"><h2 class="post-title h5 fw-bold svelte-u4k2t" style="color: var(--color-accent);">Character-by-Character Diff View: Seeing the Invisible</h2> <p class="post-description text-muted flex-grow-1 small svelte-u4k2t">Technical breakdown of how the hex diff table works and why it’s essential for debugging normalization issues.</p> <span class="read-more fw-medium mt-auto svelte-u4k2t" style="color: var(--color-accent-hover);">Read Article →</span></div></a><a href="./blog/posts/post7" class="post-card glass-card h-100 text-decoration-none d-block p-4 svelte-u4k2t"><div class="card-body d-flex flex-column p-0"><h2 class="post-title h5 fw-bold svelte-u4k2t" style="color: var(--color-accent);">Best Practices: When to Normalize on Input vs Output</h2> <p class="post-description text-muted flex-grow-1 small svelte-u4k2t">Should you normalize on save, on read, or both? Real-world recommendations for APIs, forms, search indexes, and file processing.</p> <span class="read-more fw-medium mt-auto svelte-u4k2t" style="color: var(--color-accent-hover);">Read Article →</span></div></a><!--]--></div></div><!----><!--]--></main> <footer class="position-relative glass border-top py-3 mt-auto" style="z-index: 1030;"><div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted"><span>© 2025 AxelBase Unicode Normalizer</span> <div class="d-flex gap-3 mt-2 mt-sm-0"><a href="./privacy" class="footer-link svelte-12qhfyh">Privacy</a> <a href="./terms" class="footer-link svelte-12qhfyh">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_y4ry5b = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/unicode-normalizer-extended"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.BhLfjVQ_.js"),
+						import("./_app/immutable/entry/app.Bzt5_3mX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+			crossorigin="anonymous"
+		></script>
+	</body>
+</html>

@@ -1,0 +1,213 @@
+/* src/app.css */
+
+/* --- Variables --- */
+:root {
+  /* Wine Red Palette applied to the Sample's structure */
+  --wine-primary: #5E2129;
+  --wine-hover: #7d2e39;
+  --wine-light: #9e4755;
+  
+  /* Light Mode Defaults */
+  --primary-bg: #fff5f6; /* Very light pink tint */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 8px 32px 0 rgba(94, 33, 41, 0.1);
+  
+  --color-text-main: #2c3e50;
+  --color-text-muted: #6c757d;
+  
+  /* The accent is now Wine Red */
+  --color-accent: var(--wine-primary);
+  --color-accent-hover: var(--wine-hover);
+  
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --blob-color-1: #ffcdd2; /* Soft Red */
+  --blob-color-2: #e1bee7; /* Soft Purple */
+
+  --radius-lg: 24px;
+  
+  --bs-body-bg: var(--primary-bg);
+  --bs-body-color: var(--color-text-main);
+  /* Using Quicksand as requested previously + Mono for inputs */
+  --bs-font-sans-serif: 'Quicksand', 'Segoe UI', sans-serif;
+  --bs-font-monospace: 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+/* --- Dark Mode Overrides --- */
+[data-bs-theme="dark"] {
+  --primary-bg: #1a0b0e; /* Deep Wine/Black */
+  --glass-bg: rgba(30, 10, 15, 0.6); /* Dark Wine Glass */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  
+  --color-text-main: #f1f5f9;
+  --color-text-muted: #aebabf;
+  
+  --color-accent: #ff8fa3; /* Lighter Pink/Red for contrast in dark mode */
+  --color-accent-hover: #ffb3c1;
+  
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --blob-color-1: #4a1a21;
+  --blob-color-2: #2d1218;
+}
+
+/* --- Global & Reset --- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bs-font-sans-serif);
+  overflow-x: hidden;
+  background: var(--primary-bg);
+  color: var(--color-text-main);
+  transition: background-color 0.5s ease, color 0.3s ease;
+}
+
+/* --- Animated Background Blobs --- */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: floatBlob 25s infinite alternate ease-in-out;
+  transition: background-color 0.5s ease;
+}
+
+body::before {
+  background: var(--blob-color-1);
+  top: -20%;
+  left: -10%;
+}
+
+body::after {
+  background: var(--blob-color-2);
+  bottom: -20%;
+  right: -10%;
+  animation-delay: -5s;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Glassmorphism Utilities --- */
+.glass, .glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--color-text-main);
+  transition: background 0.3s ease, border 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card {
+  border-radius: var(--radius-lg);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Inputs & Form Elements --- */
+textarea, input, select, .form-control, .form-select {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--color-text-main) !important;
+  border-radius: 16px !important;
+}
+
+textarea:focus, input:focus, .form-control:focus {
+  background-color: var(--input-bg) !important;
+  box-shadow: 0 0 0 4px rgba(94, 33, 41, 0.15) !important;
+  border-color: var(--color-accent) !important;
+}
+
+/* Fix for NFC/NFD button background in dark mode */
+.btn-group-sm.theme-radio-group {
+    background: var(--input-bg) !important;
+    border: 1px solid var(--glass-border);
+    padding: 2px;
+    border-radius: 50px !important;
+}
+[data-bs-theme="dark"] .btn-group-sm.theme-radio-group {
+    background: rgba(0, 0, 0, 0.3) !important;
+}
+
+
+/* --- Typography & Links --- */
+h1, h2, h3, h4, h5 {
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-accent);
+  transition: all 0.2s;
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* --- Buttons --- */
+button, .btn {
+  border-radius: 50px !important;
+  transition: all 0.2s ease-in-out !important;
+  font-weight: 600 !important;
+}
+
+.btn-primary, .btn-wine {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.btn-primary:hover, .btn-wine:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(94, 33, 41, 0.3);
+}
+
+.btn-outline-primary {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.btn-outline-primary:hover, .btn-check:checked + .btn-outline-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}

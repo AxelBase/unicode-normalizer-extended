@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>AxelBase – Unicode Normalizer</title>
+		<link rel="icon" href="../../AxelLab-Logo.ico" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="Free online Unicode normalizer – instantly convert text to NFC, NFD, NFKC, NFKD. 100% client-side."
+		/>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+			crossorigin="anonymous"
+		/>
+
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+		/>
+
+		
+		<link href="../../_app/immutable/assets/0.CmiwnuPh.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/5.a8iZFzZq.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.BhLfjVQ_.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/2q-G5i73.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/mvRpOuB8.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CtQRoJRU.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/By3Iak9Q.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.Bzt5_3mX.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DErD5XJs.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bn0VxXek.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D2TxKwin.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.BuRZPvTf.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BPgtTGTy.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BBzRbsXG.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Beis2BOV.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/_kJsvXfv.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/qrGSmrrn.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/5.DPSowN-T.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Hw7ZtCtE.js"><!--1tq17n3--><meta name="description" content="Complete guide to the four Unicode normalization forms, how they work, and when to use each one in real applications."/> <meta property="og:title" content="Understanding Unicode Normalization Forms: NFC vs NFD vs NFKC vs NFKD"/> <meta property="og:description" content="Complete guide to the four Unicode normalization forms, how they work, and when to use each one in real applications."/> <meta property="og:url" content="../../blog/posts/post1"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Understanding Unicode Normalization Forms: NFC vs NFD vs NFKC vs NFKD</title>
+	</head>
+
+	<body data-bs-theme="light">
+		<div style="display:contents"><!--[--><!--[--><!----><header class="fixed-top p-3 w-100" style="pointer-events: none; z-index: 1040;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center shadow-sm" style="pointer-events: auto; max-width: 1200px;"><div class="d-flex align-items-center gap-3"><a href="../../" class="d-flex align-items-center gap-2 logo-group text-decoration-none svelte-12qhfyh"><div class="logo-wrapper"><img src="../../AxelLab-Logo.ico" alt="Logo" class="navbar-brand-logo svelte-12qhfyh"/></div> <span class="fw-bold fs-5 tracking-tight" style="color: var(--color-accent);">AxelBase</span></a></div> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0"><li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="../../">Home</a></li> <li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="../../#about">About</a></li> <li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="../../#how-to">How to use</a></li> <li class="nav-item"><a class="nav-link-custom svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="nav-item ms-1"><a class="nav-link-custom svelte-12qhfyh" href="../../blog">Blog</a></li></ul> <div class="d-flex align-items-center gap-2"><div class="position-relative"><button class="btn btn-coffee d-flex align-items-center gap-2 svelte-12qhfyh" aria-label="Buy me a coffee"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="coffee-icon svelte-12qhfyh"><path d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z"></path></svg> <span class="d-none d-sm-inline">Donate</span></button> <!--[!--><!--]--></div> <button class="btn btn-theme-toggle d-flex align-items-center justify-content-center svelte-12qhfyh" aria-label="Toggle Dark Mode"><i class="bi fs-5 bi-sun-fill" style="transition: transform 0.5s ease; transform: rotate(0deg);"></i></button></div></nav></header> <main><!--[--><!----><div class="container fade-in post-layout svelte-1tq17n3"><div class="breadcrumbs svelte-1tq17n3"><a href="../../blog" class="svelte-1tq17n3">Blog</a> <span>/</span> <p>Understanding Unicode Normalization Forms</p></div> <article class="prose svelte-1tq17n3"><h1 class="svelte-1tq17n3">Understanding Unicode Normalization Forms: NFC vs NFD vs NFKC vs NFKD</h1> <p class="post-meta svelte-1tq17n3">Published: December 6, 2025</p> <p class="svelte-1tq17n3">Unicode normalization is the process of transforming text transformation into a standard form so that equivalent strings become identical. There are four official normalization forms defined by the Unicode Consortium: NFC, NFD, NFKC, and NFKD. Each serves a specific purpose depending on your use case.</p> <p class="svelte-1tq17n3">NFC (Normalization Form C – Canonical Composition) is the most commonly recommended form. It first decomposes characters into their base and combining marks, then recomposes them where possible. The word “café” is stored as a single precomposed é character. This form preserves visual appearance while ensuring canonical equivalence.</p> <p class="svelte-1tq17n3">NFD (Normalization Form D – Canonical Decomposition) fully decomposes characters. The same word “café” becomes c-a-f-e followed by a separate combining acute accent. This form is useful when you need to process combining marks individually, such as in searching or collation.</p> <p class="svelte-1tq17n3">NFKC and NFKD are compatibility normalization forms. They go beyond canonical equivalence and convert compatibility characters into their standard equivalents. For example, the ligature ﬁ becomes two separate characters f and i, Roman numerals Ⅻ become XII, and the ohm symbol Ω becomes the Greek letter Omega Ω. NFKC applies composition after compatibility conversion, while NFKD leaves characters decomposed.</p> <p class="svelte-1tq17n3">Choosing the right form depends on your application. NFC is ideal for storage and display when visual fidelity matters. NFD helps with text analysis and searching. NFKC/NFKD are essential when you need maximum compatibility with legacy systems or plain ASCII environments.</p> <p class="svelte-1tq17n3">Understanding these differences prevents subtle bugs like duplicate database entries, broken searches, or failed string comparisons that appear identical to users but differ in underlying representation.</p> <p class="italic-note svelte-1tq17n3">Always normalize consistently — preferably on input — to avoid silent data inconsistencies.</p></article></div><!----><!--]--></main> <footer class="position-relative glass border-top py-3 mt-auto" style="z-index: 1030;"><div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted"><span>© 2025 AxelBase Unicode Normalizer</span> <div class="d-flex gap-3 mt-2 mt-sm-0"><a href="../../privacy" class="footer-link svelte-12qhfyh">Privacy</a> <a href="../../terms" class="footer-link svelte-12qhfyh">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_y4ry5b = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/unicode-normalizer-extended"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.BhLfjVQ_.js"),
+						import("../../_app/immutable/entry/app.Bzt5_3mX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+			crossorigin="anonymous"
+		></script>
+	</body>
+</html>
