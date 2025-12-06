@@ -5,7 +5,7 @@
 	import { onMount } from 'svelte';
 
 	// --- Buy Me A Coffee Logic ---
-	const paypalUsername = 'AxleLab427'; // Update this
+	const paypalUsername = 'AxelLab427'; // Update this
 	const donationAmounts = [1, 3, 5, 10];
 	let isDropdownOpen = false;
 
