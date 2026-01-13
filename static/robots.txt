@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://axelbase.github.io/unicode-normalizer-extended/sitemap.xml
+Sitemap: https://unicode-normalizer.vercel.app/sitemap.xml
